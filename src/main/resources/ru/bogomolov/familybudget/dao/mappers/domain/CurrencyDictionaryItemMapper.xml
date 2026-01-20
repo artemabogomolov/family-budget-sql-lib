@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "ru.bogomolov.familybudget.dao.mappers.domain.CurrencyDictionaryItemMapper">
+    <insert id = "insert" parameterMap = "CurrencyDictionaryItemParam" keyProperty = "id" useGeneratedKeys = "true">
+        insert into
+        dict.currency(
+        created_by,
+        created_at,
+        last_updated_by,
+        last_updated_at,
+        iso_code,
+        iso_name,
+        eng_name,
+        rus_name,
+        description
+        )
+        values
+        (
+        #{createdBy},
+        #{createdAt},
+        #{lastUpdatedBy},
+        #{lastUpdatedAt},
+        #{isoCode},
+        #{isoName},
+        #{engName},
+        #{rusName},
+        #{description}
+        )
+    </insert>
+    <update id = "update" parameterMap = "CurrencyDictionaryItemParam">
+        update
+        dict.currency
+        set
+        last_updated_by=#{lastUpdatedBy},
+        last_updated_at=#{lastUpdatedAt},
+        iso_code=#{isoCode},
+        iso_name=#{isoName},
+        eng_name=#{engName},
+        rus_name=#{rusName},
+        description=#{description}
+        where
+        id=#{id}
+    </update>
+    <select id = "findById" parameterType = "Long" resultMap = "CurrencyDictionaryItemResult" useCache = "true">
+        select
+        id,
+        created_by,
+        created_at,
+        last_updated_by,
+        last_updated_at,
+        iso_code,
+        iso_name,
+        eng_name,
+        rus_name,
+        description
+        from
+        dict.currency
+        where
+        id=#{id,jdbcType=NUMERIC,javaType=Long}
+    </select>
+    <delete id = "deleteById" parameterType = "Long">
+        delete from
+        dict.currency
+        where
+        id=#{id,jdbcType=NUMERIC,javaType=Long}
+    </delete>
+
+    <parameterMap id = "CurrencyDictionaryItemParam" type = "ru.bogomolov.familybudget.dao.model.CurrencyDictionaryItem">
+        <parameter property = "id" jdbcType = "NUMERIC" javaType = "Long" mode = "IN"/>
+        <parameter property = "createdBy" jdbcType = "NUMERIC" javaType = "Long" mode = "IN"/>
+        <parameter property = "createdAt" jdbcType = "TIMESTAMP" javaType = "java.time.LocalDateTime" mode = "IN"/>
+        <parameter property = "lastUpdatedBy" jdbcType = "NUMERIC" javaType = "Long" mode = "IN"/>
+        <parameter property = "lastUpdatedAt" jdbcType = "TIMESTAMP" javaType = "java.time.LocalDateTime" mode = "IN"/>
+        <parameter property = "isoCode" jdbcType = "NUMERIC" javaType = "Long" mode = "IN"/>
+        <parameter property = "isoName" jdbcType = "VARCHAR" javaType = "String" mode = "IN"/>
+        <parameter property = "engName" jdbcType = "VARCHAR" javaType = "String" mode = "IN"/>
+        <parameter property = "rusName" jdbcType = "VARCHAR" javaType = "String" mode = "IN"/>
+        <parameter property = "description" jdbcType = "VARCHAR" javaType = "String" mode = "IN"/>
+    </parameterMap>
+
+    <resultMap id = "CurrencyDictionaryItemResult" type = "ru.bogomolov.familybudget.dao.model.CurrencyDictionaryItem"
+               autoMapping = "true">
+        <result column = "id" property = "id" jdbcType = "NUMERIC" javaType = "Long"/>
+        <result column = "created_by" property = "createdBy" jdbcType = "NUMERIC" javaType = "Long"/>
+        <result column = "created_at" property = "createdAt" jdbcType = "TIMESTAMP" javaType = "java.time.LocalDateTime"/>
+        <result column = "last_updated_by" property = "lastUpdatedBy" jdbcType = "NUMERIC" javaType = "Long"/>
+        <result column = "last_updated_at" property = "lastUpdatedAt" jdbcType = "TIMESTAMP"
+                javaType = "java.time.LocalDateTime"/>
+        <result column = "iso_code" property = "isoCode" jdbcType = "NUMERIC" javaType = "Long"/>
+        <result column = "iso_name" property = "isoName" jdbcType = "VARCHAR" javaType = "String"/>
+        <result column = "eng_name" property = "engName" jdbcType = "VARCHAR" javaType = "String"/>
+        <result column = "rus_name" property = "rusName" jdbcType = "VARCHAR" javaType = "String"/>
+        <result column = "description" property = "description" jdbcType = "VARCHAR" javaType = "String"/>
+    </resultMap>
+</mapper>

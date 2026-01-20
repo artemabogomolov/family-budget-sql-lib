@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "ru.bogomolov.familybudget.dao.mappers.domain.OKOFDictionaryItemMapper">
+    <insert id = "insert" parameterMap = "OKOFDictionaryItemParam" keyProperty = "id" useGeneratedKeys = "true">
+        insert into
+        dict.okof
+        (
+        created_by,
+        created_at,
+        last_updated_by,
+        last_updated_at,
+        code,
+        name,
+        autokey,
+        description
+        )
+        values
+        (
+        #{createdBy},
+        #{createdAt},
+        #{lastUpdatedBy},
+        #{lastUpdatedAt},
+        #{code},
+        #{name},
+        #{autokey},
+        #{description}
+        )
+    </insert>
+    <update id = "update" parameterMap = "OKOFDictionaryItemParam">
+        update
+        dict.okof
+        set
+        last_updated_by=#{lastUpdatedBy},
+        last_updated_at=#{lastUpdatedAt},
+        code=#{code},
+        name=#{name},
+        autokey=#{autokey},
+        description=#{description}
+        where
+        id=#{id}
+    </update>
+    <select id = "findById" parameterType = "Long" resultMap = "OKOFDictionaryItemResult" useCache = "true">
+        select
+        id,
+        created_by,
+        created_at,
+        last_updated_by,
+        last_updated_at,
+        code,
+        name,
+        autokey,
+        description
+        from
+        dict.okof
+        where
+        id=#{id}
+    </select>
+    <delete id = "deleteById" parameterType = "Long">
+        delete from
+        dict.okof
+        where
+        id=#{id}
+    </delete>
+
+    <parameterMap id = "OKOFDictionaryItemParam" type = "ru.bogomolov.familybudget.dao.model.OKOFDictionaryItem">
+        <parameter property = "id" jdbcType = "NUMERIC" javaType = "Long" mode = "IN"/>
+        <parameter property = "createdBy" jdbcType = "NUMERIC" javaType = "Long" mode = "IN"/>
+        <parameter property = "createdAt" jdbcType = "TIMESTAMP" javaType = "java.time.LocalDateTime" mode = "IN"/>
+        <parameter property = "lastUpdatedBy" jdbcType = "NUMERIC" javaType = "Long" mode = "IN"/>
+        <parameter property = "lastUpdatedAt" jdbcType = "TIMESTAMP" javaType = "java.time.LocalDateTime" mode = "IN"/>
+        <parameter property = "code" jdbcType = "VARCHAR" javaType = "String" mode = "IN"/>
+        <parameter property = "name" jdbcType = "VARCHAR" javaType = "String" mode = "IN"/>
+        <parameter property = "autokey" jdbcType = "VARCHAR" javaType = "String" mode = "IN"/>
+        <parameter property = "description" jdbcType = "VARCHAR" javaType = "String" mode = "IN"/>
+    </parameterMap>
+
+    <resultMap id = "OKOFDictionaryItemResult" type = "ru.bogomolov.familybudget.dao.model.OKOFDictionaryItem">
+        <result column = "id" property = "id" jdbcType = "NUMERIC" javaType = "Long"/>
+        <result column = "created_by" property = "createdBy" jdbcType = "NUMERIC" javaType = "Long"/>
+        <result column = "created_at" property = "createdAt" jdbcType = "TIMESTAMP" javaType = "java.time.LocalDateTime"/>
+        <result column = "last_updated_by" property = "lastUpdatedBy" jdbcType = "NUMERIC" javaType = "Long"/>
+        <result column = "last_updated_at" property = "lastUpdatedAt" jdbcType = "TIMESTAMP"
+                javaType = "java.time.LocalDateTime"/>
+        <result column = "code" property = "code" jdbcType = "VARCHAR" javaType = "String"/>
+        <result column = "name" property = "name" jdbcType = "VARCHAR" javaType = "String"/>
+        <result column = "autokey" property = "autokey" jdbcType = "VARCHAR" javaType = "String"/>
+        <result column = "description" property = "description" jdbcType = "VARCHAR" javaType = "String"/>
+    </resultMap>
+</mapper>

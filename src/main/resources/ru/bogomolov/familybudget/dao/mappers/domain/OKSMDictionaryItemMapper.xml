@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "ru.bogomolov.familybudget.dao.mappers.domain.OKSMDictionaryItemMapper">
+    <insert id = "insert" parameterMap = "OKSMDictionaryItemParam" keyProperty = "id" useGeneratedKeys = "true">
+        insert into
+        dict.oksm
+        (
+        created_by,
+        created_at,
+        last_updated_by,
+        last_updated_at,
+        code,
+        full_name,
+        short_name,
+        alpha2_code,
+        alpha3_code,
+        autokey
+        )
+        values
+        (
+        #{createdBy},
+        #{createdAt},
+        #{lastUpdatedBy},
+        #{lastUpdatedAt},
+        #{code},
+        #{fullName},
+        #{shortName},
+        #{alpha2Code},
+        #{alpha3Code},
+        #{autokey}
+        )
+    </insert>
+    <update id = "update" parameterMap = "OKSMDictionaryItemParam">
+        update
+        dict.oksm
+        set
+        last_updated_by=#{lastUpdatedBy},
+        last_updated_at=#{lastUpdatedAt},
+        code=#{code},
+        full_name=#{fullName},
+        short_name=#{shortName},
+        alpha2_code=#{alpha2Code},
+        alpha3_code=#{alpha3Code},
+        autokey=#{autokey}
+        where
+        id=#{id}
+    </update>
+    <select id = "findById" parameterType = "Long" resultMap = "OKSMDictionaryItemResult" useCache = "true">
+        select
+        id,
+        created_by,
+        created_at,
+        last_updated_by,
+        last_updated_at,
+        code,
+        full_name,
+        short_name,
+        alpha2_code,
+        alpha3_code,
+        autokey
+        from
+        dict.oksm
+        where
+        id=#{id}
+
+    </select>
+    <delete id = "deleteById" parameterType = "Long">
+        delete from
+        dict.oksm
+        where
+        id=#{id}
+    </delete>
+
+    <parameterMap id = "OKSMDictionaryItemParam" type = "ru.bogomolov.familybudget.dao.model.OKSMDictionaryItem">
+        <parameter property = "id" jdbcType = "NUMERIC" javaType = "Long" mode = "IN"/>
+        <parameter property = "createdBy" jdbcType = "NUMERIC" javaType = "Long" mode = "IN"/>
+        <parameter property = "createdAt" jdbcType = "TIMESTAMP" javaType = "java.time.LocalDateTime" mode = "IN"/>
+        <parameter property = "lastUpdatedBy" jdbcType = "NUMERIC" javaType = "Long" mode = "IN"/>
+        <parameter property = "lastUpdatedAt" jdbcType = "TIMESTAMP"
+                   javaType = "java.time.LocalDateTime" mode = "IN"/>
+        <parameter property = "code" jdbcType = "NUMERIC" javaType = "Long" mode = "IN"/>
+        <parameter property = "fullName" jdbcType = "VARCHAR" javaType = "String" mode = "IN"/>
+        <parameter property = "shortName" jdbcType = "VARCHAR" javaType = "String" mode = "IN"/>
+        <parameter property = "alpha2Code" jdbcType = "VARCHAR" javaType = "String" mode = "IN"/>
+        <parameter property = "alpha3Code" jdbcType = "VARCHAR" javaType = "String" mode = "IN"/>
+        <parameter property = "autokey" jdbcType = "VARCHAR" javaType = "String" mode = "IN"/>
+    </parameterMap>
+
+    <resultMap id = "OKSMDictionaryItemResult" type = "ru.bogomolov.familybudget.dao.model.OKSMDictionaryItem">
+        <result column = "id" property = "id" jdbcType = "NUMERIC" javaType = "Long"/>
+        <result column = "created_by" property = "createdBy" jdbcType = "NUMERIC" javaType = "Long"/>
+        <result column = "created_at" property = "createdAt" jdbcType = "TIMESTAMP" javaType = "java.time.LocalDateTime"/>
+        <result column = "last_updated_by" property = "lastUpdatedBy" jdbcType = "NUMERIC" javaType = "Long"/>
+        <result column = "last_updated_at" property = "lastUpdatedAt" jdbcType = "TIMESTAMP"
+                javaType = "java.time.LocalDateTime"/>
+        <result column = "code" property = "code" jdbcType = "NUMERIC" javaType = "Long"/>
+        <result column = "full_name" property = "fullName" jdbcType = "VARCHAR" javaType = "String"/>
+        <result column = "short_name" property = "shortName" jdbcType = "VARCHAR" javaType = "String"/>
+        <result column = "alpha2_code" property = "alpha2Code" jdbcType = "VARCHAR" javaType = "String"/>
+        <result column = "alpha3_code" property = "alpha3Code" jdbcType = "VARCHAR" javaType = "String"/>
+        <result column = "autokey" property = "autokey" jdbcType = "VARCHAR" javaType = "String"/>
+    </resultMap>
+</mapper>
